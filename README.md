@@ -112,7 +112,7 @@ New-Item -ItemType Directory -Force "$HOME\.config\psy" | Out-Null
 Potrzebny Node i konto Cloudflare. Komendy takie same na macOS i Windows (w katalogu `worker`).
 
 1. `cd worker` i `npx wrangler login`
-2. `npx wrangler kv namespace create DANE`, zwrócone `id` wpisz do `worker/wrangler.toml`
+2. `npx wrangler kv namespace create PSY_DANE` (nazwa inna niż w aplikacji treningowej, żeby nie trafić w jej dane), zwrócone `id` wpisz do `worker/wrangler.toml`
    w miejsce `UZUPELNIJ_ID_KV`.
 3. Sekret: macOS `npx wrangler secret put TOKEN < ~/.config/psy/token`;
    Windows `Get-Content "$HOME\.config\psy\token" | npx wrangler secret put TOKEN`.

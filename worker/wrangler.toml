@@ -7,8 +7,8 @@ compatibility_date = "2026-12-01"
 [vars]
 ALLOWED_ORIGIN = "https://oliver-dolski.github.io"
 
-# id uzupełnij po `wrangler kv namespace create DANE` (instrukcja w README.md).
+# id uzupełnij po `wrangler kv namespace create PSY_DANE` (instrukcja w README.md).
 # Samo id nie jest sekretem, ale bez tokenu nic nie daje.
 [[kv_namespaces]]
 binding = "DANE"
-id = "UZUPELNIJ_ID_KV"
+id = "430dd1c877f34304b52df31b082e6dc6"
