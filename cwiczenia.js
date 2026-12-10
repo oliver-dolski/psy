@@ -765,63 +765,6 @@ const CWICZENIA = [
       { tytul: 'Desensitising your dog to loud noises', url: 'https://battersea.org.uk/pet-advice/dog-advice/desensitising-your-dog-loud-noises', autor: 'Battersea' },
     ],
   },
-  {
-    id: 'smaczki-jamnik',
-    nazwa: 'Dawkowanie smaczków i kręgosłup jamnika',
-    cel: 'Trening na smaczkach bez tycia: smaczki do 10% dziennych kcal, bo nadwaga obciąża kręgosłup jamnika.',
-    kiedy: 'oba',
-    wyzwalacze: [],
-    poziomy: [
-      {
-        poziom: 1,
-        opis: 'Budżet kcal',
-        kroki: [
-          'Sprawdź dzienne kcal psa (weterynarz albo opakowanie karmy).',
-          '10% tej liczby to budżet smaczków, np. pies około 4,5 kg i 350 kcal: około 35 kcal.',
-          'Sprawdź kcal na sztukę smaczka.',
-        ],
-        kryterium: 'Znasz budżet kcal i kcal na sztukę dla obu psów.',
-      },
-      {
-        poziom: 2,
-        opis: 'Małe smaczki i część karmy',
-        kroki: [
-          'Tnij smaczki na kawałki wielkości ziarna grochu.',
-          'Część dziennej karmy przeznacz na trening, kcal smaczków odejmij od posiłków.',
-        ],
-        kryterium: 'Waga stabilna przez 2 tygodnie przy codziennym treningu.',
-      },
-      {
-        poziom: 3,
-        opis: 'Kontrola wagi i ruchu',
-        kroki: [
-          'Waż psa co 2-4 tygodnie.',
-          'Zamiast skoków z kanapy rampa; obserwuj niechęć do schodów, garbienie, słabe tylne łapy, a wtedy do weterynarza.',
-        ],
-        kryterium: 'Pies w idealnej kondycji ciała według weterynarza.',
-      },
-      {
-        poziom: 4,
-        opis: 'Utrzymanie',
-        kroki: [
-          'Zapisuj smaczki w rachunku w aplikacji i porównuj z budżetem.',
-          'Najcenniejsze smaczki (kurczak, ser) zostaw na spacer z wyzwalaczami, w domu zwykła karma.',
-        ],
-        kryterium: 'Miesiąc treningu w budżecie kcal i bez wzrostu wagi.',
-      },
-    ],
-    bledy: [
-      'Liczenie sztuk zamiast kcal.',
-      'Duże gryzaki jako smaczki treningowe.',
-      'Nadwaga, która pogarsza rokowanie przy dyskopatii (IVDD).',
-    ],
-    dwaPsy: 'Budżet liczysz osobno dla Baileya i Zoli, bo mogą mieć różną wagę i zapotrzebowanie.',
-    zrodla: [
-      { tytul: 'How Many Treats Can a Dog Have Per Day?', url: 'https://www.chewy.com/education/dog/food-and-nutrition/how-many-treats-per-day-for-dogs', autor: 'Chewy' },
-      { tytul: "Will my dog's diet be balanced with treats?", url: 'https://vcahospitals.com/pine-bush/know-your-pet/dog-treats/', autor: 'VCA Animal Hospitals' },
-      { tytul: 'Jumping and Stairs', url: 'https://www.dachshund-ivdd.uk/lifestyle-advice/jumping-stairs/', autor: 'Dachshund Health UK' },
-    ],
-  },
 ];
 
 // W przeglądarce stałe są globalne (zwykły <script>), w Node (testy) przez require.

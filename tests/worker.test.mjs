@@ -94,16 +94,17 @@ test('klucz na miesiąc: 20 wpisów w jednym POST to 2 zapisy KV', async () => {
   assert.deepEqual([...env.DANE.m.keys()].sort(), ['indeks', 'm:2026-12']);
 });
 
-test('typy cwiczenie i pies przechodzą walidację', async () => {
+test('cwiczenie przechodzi walidację, dawny typ pies jest pomijany bez błędu', async () => {
   const env = noweEnv();
   const t = teraz();
   const r = await zap(env, 'POST', '/wpisy', { body: { wpisy: [
     { id: 'c1', typ: 'cwiczenie', data: '2026-12-10', zmieniono: t, kto: ' B ', cwiczenie: 'gra-w-imie', pies: 'oba', poziom: 2, ocena: 'udane', smaczki: 8, minuty: '5', notatka: 'ok' },
     { id: 'pies-zola', typ: 'pies', data: '2000-01-01', zmieniono: t, pies: 'zola', waga: '7,5', smaczekKcal: 3 },
   ] } });
-  assert.equal((await r.json()).zapisane, 2);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).zapisane, 1);
   const { wpisy } = await (await zap(env, 'GET', '/wpisy?od=0')).json();
-  assert.equal(wpisy.find((w) => w.id === 'pies-zola').waga, 7.5);
+  assert.equal(wpisy.find((w) => w.id === 'pies-zola'), undefined);
   assert.equal(wpisy.find((w) => w.id === 'c1').minuty, 5);
   assert.equal(wpisy.find((w) => w.id === 'c1').kto, 'B', 'kto po trim');
 });
@@ -124,8 +125,7 @@ test('walidacja: zły wpis odrzuca paczkę z numerem wpisu', async () => {
     [{ ...spacer('z', t), id: 'a b' }, 'zle id'],
     [{ ...spacer('z', t), zmieniono: t + 3 * 86400000 }, 'zle zmieniono'],
     [{ id: 'c', typ: 'cwiczenie', data: '2026-12-10', zmieniono: t, kto: 'A', cwiczenie: 'x', pies: 'oba', poziom: 5 }, 'zly poziom'],
-    [{ id: 'p', typ: 'pies', data: '2000-01-01', zmieniono: t, pies: 'rex' }, 'zly pies'],
-    [{ id: 'p', typ: 'pies', data: '2000-01-01', zmieniono: t, pies: 'zola', waga: 90 }, 'zla waga'],
+    [{ id: 'c', typ: 'cwiczenie', data: '2026-12-10', zmieniono: t, kto: 'A', cwiczenie: 'x', pies: 'rex', poziom: 1 }, 'zly pies'],
     [{ ...spacer('z', t), typ: 'posilek' }, 'zly typ'],
   ];
   for (const [w, blad] of zle) {
@@ -151,9 +151,10 @@ test('równoległe POST-y do różnych miesięcy nie ukrywają miesiąca przed G
   const kv = kvWPamieci();
   const pauza = () => new Promise((r) => setTimeout(r, 5));
   const env = { ...noweEnv(), DANE: { ...kv, async get(k, t) { const v = await kv.get(k, t); await pauza(); return v; }, async put(k, v) { await pauza(); return kv.put(k, v); } } };
-  const pies = { id: 'pies-bailey', typ: 'pies', data: '2000-01-01', pies: 'bailey', waga: 8, zmieniono: teraz() };
-  const biezacy = new Date().toISOString().slice(0, 10);
-  await Promise.all([zap(env, 'POST', '/wpisy', { body: { wpisy: [spacer('a', teraz(), { data: biezacy })] } }), zap(env, 'POST', '/wpisy', { body: { wpisy: [pies] } })]);
+  const d = new Date();
+  const biezacy = d.toISOString().slice(0, 10);
+  const poprzedni = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 15)).toISOString().slice(0, 10);
+  await Promise.all([zap(env, 'POST', '/wpisy', { body: { wpisy: [spacer('a', teraz(), { data: biezacy })] } }), zap(env, 'POST', '/wpisy', { body: { wpisy: [spacer('b', teraz(), { data: poprzedni })] } })]);
   const ids = (await (await zap(env, 'GET', '/wpisy?od=0')).json()).wpisy.map((w) => w.id).sort();
-  assert.deepEqual(ids, ['a', 'pies-bailey']);
+  assert.deepEqual(ids, ['a', 'b']);
 });

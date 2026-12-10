@@ -24,7 +24,6 @@ Zasady wspólne dla wszystkich ćwiczeń:
 11. [Relaks na macie](#relaks-na-macie) - w domu
 12. [Protokół relaksacji (Karen Overall)](#protokol-relaksacji) - w domu
 13. [Szczekanie na dźwięki w domu](#dzwieki-w-domu) - w domu
-14. [Dawkowanie smaczków i kręgosłup jamnika](#smaczki-jamnik) - w domu i na spacerze
 
 <a id="ds-cc-ponizej-progu"></a>
 
@@ -706,57 +705,6 @@ Zasady wspólne dla wszystkich ćwiczeń:
 - [Barking: causes, triggers and how to help](https://www.dogstrust.org.uk/help-advice/training/stop-your-dog-barking), Dogs Trust
 - [Desensitising your dog to loud noises](https://battersea.org.uk/pet-advice/dog-advice/desensitising-your-dog-loud-noises), Battersea
 
-<a id="smaczki-jamnik"></a>
-
-## Dawkowanie smaczków i kręgosłup jamnika
-
-**Cel:** Trening na smaczkach bez tycia: smaczki do 10% dziennych kcal, bo nadwaga obciąża kręgosłup jamnika.
-
-**Kiedy:** w domu i na spacerze
-
-### Poziom 1: Budżet kcal
-
-1. Sprawdź dzienne kcal psa (weterynarz albo opakowanie karmy).
-2. 10% tej liczby to budżet smaczków, np. pies około 4,5 kg i 350 kcal: około 35 kcal.
-3. Sprawdź kcal na sztukę smaczka.
-
-**Przejście dalej:** Znasz budżet kcal i kcal na sztukę dla obu psów.
-
-### Poziom 2: Małe smaczki i część karmy
-
-1. Tnij smaczki na kawałki wielkości ziarna grochu.
-2. Część dziennej karmy przeznacz na trening, kcal smaczków odejmij od posiłków.
-
-**Przejście dalej:** Waga stabilna przez 2 tygodnie przy codziennym treningu.
-
-### Poziom 3: Kontrola wagi i ruchu
-
-1. Waż psa co 2-4 tygodnie.
-2. Zamiast skoków z kanapy rampa; obserwuj niechęć do schodów, garbienie, słabe tylne łapy, a wtedy do weterynarza.
-
-**Przejście dalej:** Pies w idealnej kondycji ciała według weterynarza.
-
-### Poziom 4: Utrzymanie
-
-1. Zapisuj smaczki w rachunku w aplikacji i porównuj z budżetem.
-2. Najcenniejsze smaczki (kurczak, ser) zostaw na spacer z wyzwalaczami, w domu zwykła karma.
-
-**Przejście dalej:** Miesiąc treningu w budżecie kcal i bez wzrostu wagi.
-
-**Częste błędy:**
-
-- Liczenie sztuk zamiast kcal.
-- Duże gryzaki jako smaczki treningowe.
-- Nadwaga, która pogarsza rokowanie przy dyskopatii (IVDD).
-
-**Dwa psy:** Budżet liczysz osobno dla Baileya i Zoli, bo mogą mieć różną wagę i zapotrzebowanie.
-
-**Źródła:**
-
-- [How Many Treats Can a Dog Have Per Day?](https://www.chewy.com/education/dog/food-and-nutrition/how-many-treats-per-day-for-dogs), Chewy
-- [Will my dog's diet be balanced with treats?](https://vcahospitals.com/pine-bush/know-your-pet/dog-treats/), VCA Animal Hospitals
-- [Jumping and Stairs](https://www.dachshund-ivdd.uk/lifestyle-advice/jumping-stairs/), Dachshund Health UK
-
 ## Dwa psy naraz
 
 Bailey i Zola nakręcają się nawzajem: gdy jeden szczeka, drugi dołącza i żaden się wtedy nie uczy. Dlatego kolejność jest stała:
@@ -769,22 +717,10 @@ Bailey i Zola nakręcają się nawzajem: gdy jeden szczeka, drugi dołącza i ż
 
 Każdy pies reaguje na swoje imię, ma swoją matę i swój kawałek trawy przy "szukaj". Nagradzaj jednego, gdy drugi spokojnie czeka, nie gdy rzuca się na smaczki. Szczegóły: [Dwa psy: osobno, potem razem](#dwa-psy-osobno-potem-razem).
 
-## Smaczki u jamnika
-
-Jamniki łatwo tyją, a nadwaga pogarsza rokowanie przy dyskopatii (IVDD).
-
-1. Smaczki to najwyżej 10% dziennych kcal; budżet liczony osobno dla każdego psa i potwierdzony u weterynarza.
-2. Kawałki wielkości ziarna grochu; część dziennej karmy idzie na trening, a kcal smaczków odejmujesz od posiłków.
-3. Najcenniejsze smaczki (kurczak, ser) tylko na spacer z wyzwalaczami.
-4. Ważenie co 2-4 tygodnie; zamiast skoków z kanapy rampa.
-5. Według badań Dachshund Health UK umiarkowane schody nie zwiększały ryzyka IVDD, więc nie ma tu zakazu schodów.
-
-Szczegóły: [Dawkowanie smaczków i kręgosłup jamnika](#smaczki-jamnik).
-
 ## Uwagi o źródłach
 
 - Wszystkie linki sprawdzone 2026-12-10. Część stron (Karen Pryor Academy, Pupford) blokuje automatyczne pobieranie, w przeglądarce działają.
 - Odrzucone przy researchu (martwe, 403 albo nieczytelne): positively.com (U-turn Victorii Stilwell), adoptapet (BAT), strona Jessiki Dolce (404), maddiesfund (touch), Rover (protokół relaksacji), PDF-y East Bay SPCA, Toronto Humane, Halifax Humane, HSHV, AAHA.
-- Synteza, nie cytat: liczby metrów dla jamnika, poziom 4 w BAT, LAT i touch, wskazówki "dwa psy" przy poszczególnych ćwiczeniach, poziom 4 w smaczkach.
+- Synteza, nie cytat: liczby metrów dla jamnika, poziom 4 w BAT, LAT i touch, wskazówki "dwa psy" przy poszczególnych ćwiczeniach.
 - Protokół relaksacji opisany na podstawie streszczenia Pupford; oryginał dr Karen Overall nie był czytany.
 - Brak sprawdzonych źródeł polskich.

@@ -78,9 +78,6 @@ test('iPhone standalone: dwa telefony, wpis, synchronizacja i wszystkie ekrany',
   assert.equal(await s.$('#instaluj'), null, 'w standalone bez podpowiedzi instalacji');
 
   await polacz(s, 'A');
-  await s.fill('[data-pies="bailey"] [name="waga"]', '8');
-  await s.fill('[data-pies="bailey"] [name="smaczekKcal"]', '3');
-  await s.click('#zapisz-psy');
 
   // wpis po spacerze: same stuknięcia
   await s.click('[data-widok="dziennik"]');
@@ -117,15 +114,15 @@ test('iPhone standalone: dwa telefony, wpis, synchronizacja i wszystkie ekrany',
   const naSerwerze = JSON.parse(wrk.kv.get('m:' + new Date().toISOString().slice(0, 7)) || '{}');
   assert.ok(Object.values(naSerwerze).some((w) => w.typ === 'spacer' && w.miejsce === 'park'), 'spacer na serwerze');
 
-  // drugi telefon: B widzi wpis A i ustawienia psa
+  // drugi telefon: B widzi wpis A i jego smaczki
   const telB = await telefon(bledy);
   await polacz(telB.s, 'B');
   await telB.s.click('[data-widok="dziennik"]');
   assert.match(await telB.s.textContent('#dziennik'), /park/);
   assert.match(await telB.s.textContent('#dziennik'), / · A/);
   await telB.s.click('[data-widok="smaczki"]');
-  assert.match(await telB.s.textContent('[data-pies="bailey"]'), /8 kg/);
-  assert.match(await telB.s.textContent('[data-pies="bailey"]'), /18/, '6 smaczków x 3 kcal');
+  assert.match(await telB.s.textContent('[data-pies="bailey"] .kafle'), /6smaczków dziś/);
+  assert.doesNotMatch(await telB.s.textContent('#ekran'), /kcal|kg/);
 
   // B zapisuje ćwiczenie domowe z planu, A je dostaje
   await telB.s.click('[data-widok="plan"]');
@@ -154,7 +151,7 @@ test('iPhone standalone: dwa telefony, wpis, synchronizacja i wszystkie ekrany',
 
   // baza: lista, szczegóły z krokami i linkami
   await s.click('[data-widok="baza"]');
-  assert.equal((await s.$$('#baza li')).length, 14);
+  assert.equal((await s.$$('#baza li')).length, 13);
   await s.click('#baza li:first-child .otworz-cw');
   assert.equal((await s.$$('.poziom')).length, 4);
   assert.ok((await s.$$('.zrodla a[href^="https://"]')).length >= 1);

@@ -97,7 +97,7 @@ button.link { background: none; color: var(--akcent); padding: 6px 0; font-size:
 .kafle b { font-size: 18px; }
 .kafle span { color: var(--przygaszony); font-size: 12px; }
 .trend-lepiej b { color: var(--dobrze); }
-.trend-gorzej b, .ponad b, td.ponad { color: var(--ponad); }
+.trend-gorzej b { color: var(--ponad); }
 .wykres { width: 100%; height: 70px; display: block; margin: 8px 0; }
 .wykres rect { fill: var(--akcent); }
 .wykres rect.s1, .wykres rect.s2 { fill: var(--dobrze); }
@@ -121,8 +121,6 @@ button.link { background: none; color: var(--akcent); padding: 6px 0; font-size:
 .miejsca td:last-child { white-space: normal; }
 .pasek { display: block; height: 8px; background: var(--tlo); border-radius: 4px; overflow: hidden; min-width: 80px; }
 .pasek span { display: block; height: 100%; background: var(--akcent); }
-.pasek.duzy { height: 12px; margin: 6px 0 12px; }
-.pasek.ponad span { background: var(--ponad); }
 [data-pole="zakres"] { margin-bottom: 12px; }
 
 .tytul-cw { font-size: 22px; }

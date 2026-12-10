@@ -6,7 +6,9 @@
 
 const LIMIT_BODY = 256 * 1024;
 const MAX_WPISOW = 500;
-const TYPY = ['spacer', 'cwiczenie', 'pies'];
+const TYPY = ['spacer', 'cwiczenie'];
+// typ "pies" (waga i kcal) usunięty; stare telefony mogą go jeszcze wysłać, więc serwer go pomija bez błędu
+const DAWNE_TYPY = ['pies'];
 export const PSY = ['bailey', 'zola'];
 export const MAX_KTO = 20;
 export const WYZWALACZE = ['ludzie', 'psy', 'rowery', 'auta', 'inne'];
@@ -99,13 +101,7 @@ export function waliduj(w, teraz) {
     if (!opcjonalne(w, c, 'notatka', (v) => tekst(v, 300))) return 'zla notatka';
     return c;
   }
-  // pies: ustawienia wspólne dla obu telefonów (waga, zapotrzebowanie, kcal smaczka)
-  if (!PSY.includes(w.pies)) return 'zly pies';
-  const p = { ...baza, pies: w.pies };
-  if (!opcjonalne(w, p, 'waga', (v) => liczba(v, 1, 40), naLiczbe)) return 'zla waga';
-  if (!opcjonalne(w, p, 'kcalDzien', (v) => liczba(v, 50, 3000), naLiczbe)) return 'zle kcal dzienne';
-  if (!opcjonalne(w, p, 'smaczekKcal', (v) => liczba(v, 0, 100), naLiczbe)) return 'zle kcal smaczka';
-  return p;
+  return 'zly typ';
 }
 
 function naglowkiCors(env, origin) {
@@ -130,15 +126,15 @@ async function pobierz(env, od) {
   const teraz = Date.now() - Number(env.MARGINES_MS ?? 60000);
   // Indeks to tylko lista miesięcy, bez pomijania po czasie: równoległe POST-y albo nieświeży odczyt KV
   // potrafią zgubić miesiąc z indeksu lub cofnąć jego czas, a wtedy cały miesiąc znikałby z synchronizacji.
-  // Bieżący, poprzedni i '2000-01' (ustawienia psów) czytamy zawsze; odczyty KV na Free są tanie.
+  // Bieżący i poprzedni czytamy zawsze; odczyty KV na Free są tanie.
   const indeks = await wczytajJson(env, 'indeks', {});
   const d = new Date();
   const mies = (r, m) => new Date(Date.UTC(r, m, 1)).toISOString().slice(0, 7);
-  const lista = new Set([...Object.keys(indeks), mies(d.getUTCFullYear(), d.getUTCMonth()), mies(d.getUTCFullYear(), d.getUTCMonth() - 1), '2000-01']);
+  const lista = new Set([...Object.keys(indeks), mies(d.getUTCFullYear(), d.getUTCMonth()), mies(d.getUTCFullYear(), d.getUTCMonth() - 1)]);
   const wpisy = [];
   for (const miesiac of lista) {
     const mapa = await wczytajJson(env, 'm:' + miesiac, {});
-    for (const w of Object.values(mapa)) if (w.odebrano > od) wpisy.push(w);
+    for (const w of Object.values(mapa)) if (w.odebrano > od && !DAWNE_TYPY.includes(w.typ)) wpisy.push(w);
   }
   wpisy.sort((a, b) => a.odebrano - b.odebrano);
   return { wpisy, teraz };
@@ -209,6 +205,7 @@ export default {
     const teraz = Date.now();
     const czyste = [];
     for (const [i, w] of body.wpisy.entries()) {
+      if (DAWNE_TYPY.includes(w?.typ)) continue;
       const c = waliduj(w, teraz);
       if (typeof c === 'string') return odp(400, { blad: `wpis ${i}: ${c}` });
       czyste.push(c);

@@ -18,10 +18,10 @@ w telefonach i w KV, nie w repo.
 - **Plan**: plan tygodnia (ćwiczenie na dzień dla każdego psa według etapu), zasada "najpierw
   osobno, potem razem", ćwiczenia domowe na dni bez spaceru, zapis sesji ("Zrobione").
 - **Mapa**: na co szczekają, z jakiej odległości i gdzie (7, 30, 90 dni).
-- **Smaczki**: kcal ze smaczków na psa i dzień wobec limitu 10% zapotrzebowania.
-- **Ćwiczenia**: baza 14 ćwiczeń po 4 poziomy, kroki, kryteria, błędy, źródła (`cwiczenia.js`,
+- **Smaczki**: ile smaczków dostał każdy pies dziś i w ostatnich 7 dniach.
+- **Ćwiczenia**: baza 13 ćwiczeń po 4 poziomy, kroki, kryteria, błędy, źródła (`cwiczenia.js`,
   wersja do czytania `CWICZENIA.md`).
-- **Ustawienia**: imię lub inicjał osoby wpisującej na tym telefonie (raz), waga psów i kcal smaczka (wspólne dla wszystkich),
+- **Ustawienia**: imię lub inicjał osoby wpisującej na tym telefonie (raz),
   adres serwera i token.
 
 ### Pliki
@@ -32,7 +32,7 @@ w telefonach i w KV, nie w repo.
 | `cwiczenia.js` | baza ćwiczeń (`WYZWALACZE`, `CWICZENIA`) |
 | `postepy.js` | czyste funkcje: podsumowanie, trend, etap, poziom ćwiczenia, mapa wyzwalaczy |
 | `plan.js` | czyste funkcje: zadanie na jutro, plan tygodnia, ćwiczenia domowe |
-| `smaczki.js` | czyste funkcje: zapotrzebowanie, limit, bilans smaczków |
+| `smaczki.js` | czysta funkcja: smaczki psa w dniu |
 | `sync.js` | synchronizacja z workerem (kolejka, upsert po id, nagrobki) |
 | `sw.js`, `manifest.webmanifest`, `ikona-*.png` | PWA i offline |
 | `worker/` | Cloudflare Worker z KV |
@@ -50,8 +50,6 @@ w telefonach i w KV, nie w repo.
   pasujące do najczęstszego wyzwalacza z 14 dni, najdawniej ćwiczone pierwsze.
 - **Plan tygodnia**: spacer, dom, spacer, dom, spacer, sobota, dom. Sobota to spacer razem
   tylko wtedy, gdy oba psy są na etapie 3 lub wyżej; inaczej każdy dzień jest "osobno".
-- **Smaczki**: zapotrzebowanie = 70 x waga^0,75 x 1,6 (szacunek dla dorosłego psa po kastracji),
-  chyba że w Ustawieniach wpiszesz liczbę od weterynarza; limit to 10%.
 
 ## API workera
 
@@ -74,7 +72,6 @@ Usunięcie to wpis z `usuniety:true` (nagrobek), żeby drugi telefon też się o
 |---|---|
 | `spacer` | `kto:tekst 1-20 znaków po trim (imię lub inicjał z Ustawień), godz?:"HH:MM", miejsce?:tekst do 40, trening:bool, psy:{bailey?, zola?}` gdzie pies to `{skala:1-5, na:[ludzie\|psy\|rowery\|auta\|inne], odl?:"do5"\|"5-15"\|"15-30"\|"30+", smaczek?:"tak"\|"czesciowo"\|"nie", smaczki?:0-300}` |
 | `cwiczenie` | `kto, cwiczenie:<id z cwiczenia.js>, pies:"bailey"\|"zola"\|"oba", poziom:1-4, ocena?:"udane"\|"srednio"\|"trudne", minuty?, smaczki?` (na psa), `notatka?:tekst do 300` |
-| `pies` | `pies, waga?:kg, kcalDzien?, smaczekKcal?`; id `pies-bailey` albo `pies-zola`, data `2000-01-01` |
 
 KV na planie Free ma 1000 zapisów dziennie, więc zamiast klucza na wpis jest klucz na miesiąc
 (`m:RRRR-MM`) i `indeks` (miesiąc na czas ostatniego zapisu). Jeden POST to 2-3 zapisy.
@@ -85,7 +82,8 @@ z dwóch telefonów w odstępie do ~60 s mogą się nadpisać i wpis z jednego z
 choć telefon uzna go za wysłany (u siebie go ma). Przy kilku spacerach dziennie to rzadkie.
 Ten sam wyścig dotyczy klucza `indeks`: dwa równoległe POST-y do różnych miesięcy mogły zgubić
 z indeksu cały miesiąc. Dlatego GET `/wpisy` traktuje indeks tylko jako listę miesięcy i zawsze
-czyta też bieżący, poprzedni i `2000-01` (ustawienia psów), bez pomijania miesięcy po czasie.
+czyta też bieżący i poprzedni, bez pomijania miesięcy po czasie. Dawny typ `pies` (waga, kcal)
+serwer pomija: przy POST bez błędu, przy GET nie oddaje go.
 Pełna poprawka to Durable Object albo D1, co zmienia wdrożenie.
 
 ## Wdrożenie (jednorazowo, robi właściciel konta Cloudflare albo Donna po jego zgodzie)
@@ -139,7 +137,6 @@ Każda zmiana plików aplikacji: podbij `WERSJA` w `sw.js`, żeby telefony pobra
 5. W Synchronizacji wpisz adres serwera (`https://psy-sync.<konto>.workers.dev`) i token
    (właściciel konta Cloudflare przekazuje go osobiście albo w menedżerze haseł, nie w zwykłym czacie).
    Stuknij "Zapisz i synchronizuj"; powinno pojawić się "Połączono".
-6. Raz wpisz wagę psów i kcal jednego smaczka (z opakowania). Wystarczy na jednym telefonie.
 
 ## Donna
 

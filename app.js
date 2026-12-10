@@ -11,7 +11,6 @@ const OPIS_WYZW = { ludzie: 'ludzie', psy: 'psy', rowery: 'rowery', auta: 'auta'
 const OPIS_SMACZEK = { tak: 'zadziałał', czesciowo: 'częściowo', nie: 'nie działał' };
 const OPIS_OCENY = { udane: 'udane', srednio: 'średnio', trudne: 'trudne' };
 const OPIS_KIEDY = { spacer: 'na spacerze', dom: 'w domu', oba: 'w domu i na spacerze' };
-const DATA_USTAWIEN = '2000-01-01'; // wpis "pies" nie należy do dnia, a serwer wymaga daty do klucza miesiąca
 
 // ---------- dane ----------
 
@@ -41,12 +40,6 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const dataTekst = (iso, opcje = { weekday: 'long', day: 'numeric', month: 'long' }) => new Date(iso + 'T12:00:00').toLocaleDateString('pl-PL', opcje);
 const krotkaData = (iso) => dataTekst(iso, { weekday: 'short', day: 'numeric', month: 'numeric' });
 const liczba = (x) => (x == null ? '-' : String(x).replace('.', ','));
-
-// ustawienia psa (waga, kcal) są wspólne, więc żyją jako wpis "pies" z id stałym dla psa
-function ustawieniaPsa(pies) {
-  const w = D.wpisy['pies-' + pies];
-  return w && !w.usuniety ? w : { pies };
-}
 
 // ---------- nawigacja ----------
 
@@ -269,7 +262,6 @@ widoki.podsumowanie = () => {
       const t = podsumowanie(wpisy, p.id, dodajDni(data, -6), data);
       const tr = trend(wpisy, p.id, data);
       const z = zadanieNaJutro(wpisy, p.id, data, CWICZENIA);
-      const sm = bilansDnia(wpisy, p.id, data, ustawieniaPsa(p.id));
       const smaczekTxt = Object.entries(d.smaczek).filter(([, n]) => n).map(([k, n]) => `${OPIS_SMACZEK[k]} ${n}`).join(', ');
       return `<section class="karta" data-pies="${p.id}">
         <h2>${p.imie} <small>etap ${etap(wpisy, p.id, data)} z 4</small></h2>
@@ -281,7 +273,7 @@ widoki.podsumowanie = () => {
         </div>
         ${d.na.length ? `<p>Dziś szczekał na: ${d.na.map(([n, k]) => `${OPIS_WYZW[n]} (${k})`).join(', ')}.</p>` : ''}
         ${smaczekTxt ? `<p>Smaczek: ${smaczekTxt}.</p>` : ''}
-        <p class="wskazowka">W tygodniu: ${t.spacery} spacerów, spokojnych (1-2) ${t.spokojne}${t.na.length ? `, najczęściej ${OPIS_WYZW[t.na[0][0]]}` : ''}. Smaczki dziś: ${sm.sztuki}${sm.kcal != null ? ` (${liczba(sm.kcal)} kcal${sm.limit ? ` z ${sm.limit}` : ''})` : ''}.</p>
+        <p class="wskazowka">W tygodniu: ${t.spacery} spacerów, spokojnych (1-2) ${t.spokojne}${t.na.length ? `, najczęściej ${OPIS_WYZW[t.na[0][0]]}` : ''}. Smaczki dziś: ${smaczkiDnia(wpisy, p.id, data)}.</p>
         ${wykresSkali(seriaDzienna(wpisy, p.id, data))}
         <div class="zadanie">
           <div class="etykieta">Zadanie na jutro${z.tryb === 'razem' ? ' (oba psy razem)' : ' (osobno)'}</div>
@@ -432,26 +424,18 @@ widoki.smaczki = () => {
   const wpisy = lista();
   ekran.innerHTML = `
     <div class="naglowek"><h1>Smaczki</h1></div>
-    <p class="wskazowka">Smaczki do 10% dziennego zapotrzebowania, bo jamniki łatwo tyją, a nadwaga obciąża kręgosłup. Najcenniejsze zostaw na spacer z wyzwalaczami.</p>
+    <p class="wskazowka">Najcenniejsze smaczki zostaw na spacer z wyzwalaczami.</p>
     ${PSY.map((p) => {
-      const u = ustawieniaPsa(p.id);
-      const b = bilansDnia(wpisy, p.id, dzis, u);
-      const zost = zostaloSztuk(b, u);
-      const dni = [...Array(7)].map((_, i) => bilansDnia(wpisy, p.id, dodajDni(dzis, -i), u));
-      const brakDanych = !(u.waga > 0 || u.kcalDzien > 0) || !(u.smaczekKcal > 0);
+      const dni = [...Array(7)].map((_, i) => dodajDni(dzis, -i)).map((d) => [d, smaczkiDnia(wpisy, p.id, d)]);
       return `<section class="karta" data-pies="${p.id}">
-        <h2>${p.imie} <small>${u.waga ? `${liczba(u.waga)} kg, ` : ''}zapotrzebowanie ${zapotrzebowanie(u) ?? '?'} kcal</small></h2>
-        ${brakDanych ? '<p class="blad">Uzupełnij w Ustawieniach wagę psa i kcal jednego smaczka, żeby liczyć limit.</p>' : ''}
+        <h2>${p.imie}</h2>
         <div class="kafle">
-          <div><b>${b.sztuki}</b><span>smaczków dziś</span></div>
-          <div class="${b.ponad ? 'ponad' : ''}"><b>${b.kcal == null ? '-' : liczba(b.kcal)}</b><span>kcal z ${b.limit ?? '?'} limitu</span></div>
-          <div><b>${zost == null ? '-' : zost}</b><span>zostało sztuk</span></div>
+          <div><b>${dni[0][1]}</b><span>smaczków dziś</span></div>
+          <div><b>${dni.reduce((a, [, n]) => a + n, 0)}</b><span>smaczków w 7 dni</span></div>
         </div>
-        ${b.procent != null ? `<span class="pasek duzy${b.ponad ? ' ponad' : ''}"><span style="width:${Math.min(100, b.procent)}%"></span></span>` : ''}
-        <table class="tabela">${dni.map((x) => `<tr><th>${krotkaData(x.data)}</th><td>${x.sztuki} szt.</td><td class="${x.ponad ? 'ponad' : ''}">${x.kcal == null ? '-' : liczba(x.kcal) + ' kcal'}${x.procent != null ? ` (${x.procent}%)` : ''}</td></tr>`).join('')}</table>
+        <table class="tabela">${dni.map(([d, n]) => `<tr><th>${krotkaData(d)}</th><td>${n} szt.</td></tr>`).join('')}</table>
       </section>`;
-    }).join('')}
-    <p class="wskazowka">Zapotrzebowanie to szacunek z wagi (70 x waga^0,75 x 1,6). Jeśli weterynarz albo karma podaje inną liczbę, wpisz ją w Ustawieniach. Kcal smaczków odejmij od posiłków.</p>`;
+    }).join('')}`;
 };
 
 // ---------- baza ćwiczeń ----------
@@ -510,18 +494,6 @@ widoki.ustawienia = () => {
       <p id="blad-kto" class="blad" role="alert"></p>
       <button class="glowny" id="zapisz-kto">Zapisz imię</button></form>
     </section>
-    <form id="f-psy" class="karta"><h2>Psy</h2>
-      ${PSY.map((p) => {
-        const u = ustawieniaPsa(p.id);
-        return `<fieldset data-pies="${p.id}"><legend>${p.imie}</legend><div class="pola">
-          <label>Waga (kg) <input name="waga" inputmode="decimal" value="${u.waga ?? ''}"></label>
-          <label>Kcal jednego smaczka <input name="smaczekKcal" inputmode="decimal" value="${u.smaczekKcal ?? ''}"></label>
-          <label>Zapotrzebowanie kcal/dzień, jeśli znasz <input name="kcalDzien" inputmode="numeric" value="${u.kcalDzien ?? ''}" placeholder="z wagi: ${zapotrzebowanie({ waga: u.waga }) ?? '?'}"></label>
-        </div></fieldset>`;
-      }).join('')}
-      <p id="blad-psy" class="blad" role="alert"></p>
-      <button class="glowny" id="zapisz-psy">Zapisz psy</button>
-    </form>
     <form id="f-sync" class="karta"><h2>Synchronizacja</h2>
       <p class="wskazowka">Adres workera i token od właściciela konta Cloudflare. Token zostaje tylko w tym telefonie.</p>
       <label>Adres serwera <input id="s-serwer" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://psy-sync.konto.workers.dev" value="${esc(serwer)}"></label>
@@ -537,25 +509,6 @@ widoki.ustawienia = () => {
     D.ustawienia.kto = v;
     zapisz();
     pokazKomunikat(`Wpisuje: ${v}.`);
-  };
-  $('#f-psy').onsubmit = (e) => {
-    e.preventDefault();
-    const num = (v) => (v.trim() === '' ? null : Number(v.replace(',', '.')));
-    const granice = { waga: [1, 40], smaczekKcal: [0, 100], kcalDzien: [50, 3000] };
-    for (const fs of $$('fieldset', e.target)) {
-      const pies = fs.dataset.pies;
-      const nowe = { id: 'pies-' + pies, typ: 'pies', data: DATA_USTAWIEN, pies };
-      for (const [pole, [min, max]] of Object.entries(granice)) {
-        const v = num($(`[name=${pole}]`, fs).value);
-        if (v == null) continue;
-        if (!Number.isFinite(v) || v < min || v > max) return ($('#blad-psy').textContent = `${imie(pies)}: ${pole === 'waga' ? 'waga' : 'kcal'} poza zakresem ${min}-${max}.`);
-        nowe[pole] = v;
-      }
-      const stare = ustawieniaPsa(pies);
-      if (['waga', 'smaczekKcal', 'kcalDzien'].some((k) => (stare[k] ?? null) !== (nowe[k] ?? null))) zapiszWpis(nowe);
-    }
-    $('#blad-psy').textContent = '';
-    pokazKomunikat('Zapisano ustawienia psów.');
   };
   $('#f-sync').onsubmit = async (e) => {
     e.preventDefault();

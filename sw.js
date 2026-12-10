@@ -1,6 +1,6 @@
 // Offline: pliki aplikacji z pamięci podręcznej, zapytania do serwera synchronizacji zawsze z sieci.
 // Zmiana WERSJA wymusza pobranie nowych plików po aktualizacji.
-const WERSJA = 'psy-3';
+const WERSJA = 'psy-4';
 const PLIKI = ['./', 'index.html', 'style.css', 'cwiczenia.js', 'postepy.js', 'plan.js', 'smaczki.js', 'sync.js', 'app.js', 'manifest.webmanifest', 'ikona-180.png', 'ikona-512.png'];
 
 self.addEventListener('install', (e) => {
