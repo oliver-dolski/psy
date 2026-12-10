@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars
+*.token
+token
+tests/e2e/*.png
+test-results/
+
+# notatki prywatne, nie do publicznego repo (USTALENIA: dane osobowe poza kodem)
+BRIEF.md
+USTALENIA.md

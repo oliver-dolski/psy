@@ -1,0 +1,12 @@
+{
+  "name": "psy",
+  "private": true,
+  "description": "PWA do treningu Baileya i Zoli: dziennik spacerów, postępy, plan ćwiczeń",
+  "scripts": {
+    "test": "node --test 'tests/*.test.*'",
+    "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=0 node --test tests/e2e/"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

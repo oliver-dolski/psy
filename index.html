@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Psy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="icon" href="ikona-180.png">
+<link rel="stylesheet" href="style.css">
+<title>Psy</title>
+</head>
+<body>
+<main id="ekran"></main>
+<nav id="menu">
+  <button data-widok="dziennik" class="aktywny">Spacer</button>
+  <button data-widok="podsumowanie">Postępy</button>
+  <button data-widok="plan">Plan</button>
+  <button data-widok="mapa">Mapa</button>
+  <button data-widok="smaczki">Smaczki</button>
+  <button data-widok="baza">Ćwiczenia</button>
+</nav>
+<dialog id="okno"></dialog>
+<script src="cwiczenia.js"></script>
+<script src="postepy.js"></script>
+<script src="plan.js"></script>
+<script src="smaczki.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
