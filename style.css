@@ -32,7 +32,7 @@ a { color: var(--akcent); }
 .blad { color: var(--ponad); font-size: 14px; min-height: 0; margin: 6px 0; }
 .blad:empty { display: none; }
 .karta { background: var(--karta); border-radius: 16px; padding: 16px; margin: 0 0 14px; }
-.etykieta { color: var(--przygaszony); font-size: 13px; margin: 10px 0 6px; }
+.etykieta { color: var(--tekst); font-weight: 600; font-size: 15px; margin: 10px 0 6px; }
 
 input, select {
   width: 100%;
@@ -67,7 +67,7 @@ button.link { background: none; color: var(--akcent); padding: 6px 0; font-size:
 /* szybki wpis: duże cele dotyku, żeby zmieścić się w 20 s */
 .wybor { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .wybor.multi { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
-.wybor button { padding: 11px 4px; font-size: 15px; min-height: 44px; }
+.wybor button { padding: 12px 4px; font-size: 16px; min-height: 48px; }
 .wybor button.wybrany { background: var(--akcent); color: #1c1305; font-weight: 600; }
 [data-pole="miejsce"] { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); margin-bottom: 6px; }
 .pies { border-bottom: 1px solid var(--linia); padding-bottom: 12px; margin-bottom: 12px; }
@@ -80,7 +80,7 @@ button.link { background: none; color: var(--akcent); padding: 6px 0; font-size:
 .wiersz { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
 .wiersz .etykieta { margin: 0; }
 .licznik { display: flex; align-items: center; gap: 8px; }
-.licznik button { width: 44px; height: 44px; font-size: 22px; padding: 0; }
+.licznik button { width: 48px; height: 48px; font-size: 22px; padding: 0; }
 .licznik output { min-width: 32px; text-align: center; font-size: 18px; font-weight: 600; }
 .data-wpisu { margin-top: 10px; }
 
@@ -138,7 +138,7 @@ button.link { background: none; color: var(--akcent); padding: 6px 0; font-size:
   padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-#menu button { background: none; color: var(--przygaszony); font-size: 12px; padding: 10px 0; border-radius: 8px; }
+#menu button { background: none; color: var(--przygaszony); font-size: 14px; padding: 12px 0; border-radius: 8px; }
 #menu button.aktywny { color: var(--akcent); font-weight: 600; }
 
 dialog { background: var(--karta); color: var(--tekst); border: 0; border-radius: 16px; padding: 16px; width: min(92vw, 480px); max-height: 85vh; }

@@ -1,4 +1,4 @@
-// Psy: dziennik spacerów Baileya i Zoli, postępy, plan ćwiczeń, mapa wyzwalaczy, smaczki.
+// Psy: dziennik spacerów Baileya i Zoli, postępy, plan ćwiczeń, mapa wyzwalaczy.
 // Dane w localStorage tego telefonu (D.wpisy w formacie API); z adresem i tokenem w Ustawieniach
 // wspólne z drugim telefonem i Donną przez worker (sync.js). Logika w postepy.js, plan.js, smaczki.js.
 
@@ -84,7 +84,7 @@ widoki.dziennik = () => {
   const kto = D.ustawienia.kto;
   const miejsca = ostatnieMiejsca(lista());
   ekran.innerHTML = `
-    <div class="naglowek"><h1>Po spacerze</h1><button id="do-ustawien" class="link">Ustawienia</button></div>
+    <div class="naglowek"><h1>Spacer: zachowanie</h1><button id="do-ustawien" class="link">Ustawienia</button></div>
     <p class="podtytul">${kto ? `Wpisuje: ${esc(kto)}` : 'Najpierw wpisz w Ustawieniach swoje imię.'}</p>
     <form id="wpis" class="karta">
       ${PSY.map((p) => {
@@ -93,15 +93,15 @@ widoki.dziennik = () => {
           <div class="pies-naglowek"><h2>${p.imie}</h2>
             <label class="przelacznik"><input type="checkbox" class="byl" ${f.byl ? 'checked' : ''}> był na spacerze</label></div>
           <div class="pola-psa">
-            <div class="etykieta">Szczekanie (1 spokojnie, 5 bez przerwy)</div>
+            <div class="etykieta">Jak szczekał: 1 spokojny, 5 bez przerwy</div>
             ${przyciski('skala', [1, 2, 3, 4, 5].map((n) => [String(n), String(n)]), f.skala == null ? null : String(f.skala))}
-            <div class="etykieta">Na co</div>
+            <div class="etykieta">Na co reagował</div>
             ${przyciski('na', WYZWALACZE.map((w) => [w, OPIS_WYZW[w]]), f.na, true)}
-            <div class="etykieta">Z jakiej odległości</div>
+            <div class="etykieta">Odległość od bodźca</div>
             ${przyciski('odl', ODLEGLOSCI.map((o) => [o.id, o.opis]), f.odl)}
-            <div class="etykieta">Smaczek</div>
+            <div class="etykieta">Czy nagroda zadziałała</div>
             ${przyciski('smaczek', Object.entries(OPIS_SMACZEK), f.smaczek)}
-            <div class="wiersz"><span class="etykieta">Smaczki (sztuk)</span>${licznik('smaczki', f.smaczki)}</div>
+            <div class="wiersz"><span class="etykieta">Nagrody (sztuk)</span>${licznik('smaczki', f.smaczki)}</div>
           </div>
         </section>`;
       }).join('')}
@@ -415,27 +415,6 @@ widoki.mapa = () => {
     const b = e.target.closest('button');
     if (b) { zakresMapy = Number(b.dataset.v); odswiez(); }
   };
-};
-
-// ---------- rachunek smaczków ----------
-
-widoki.smaczki = () => {
-  const dzis = dzisISO();
-  const wpisy = lista();
-  ekran.innerHTML = `
-    <div class="naglowek"><h1>Smaczki</h1></div>
-    <p class="wskazowka">Najcenniejsze smaczki zostaw na spacer z wyzwalaczami.</p>
-    ${PSY.map((p) => {
-      const dni = [...Array(7)].map((_, i) => dodajDni(dzis, -i)).map((d) => [d, smaczkiDnia(wpisy, p.id, d)]);
-      return `<section class="karta" data-pies="${p.id}">
-        <h2>${p.imie}</h2>
-        <div class="kafle">
-          <div><b>${dni[0][1]}</b><span>smaczków dziś</span></div>
-          <div><b>${dni.reduce((a, [, n]) => a + n, 0)}</b><span>smaczków w 7 dni</span></div>
-        </div>
-        <table class="tabela">${dni.map(([d, n]) => `<tr><th>${krotkaData(d)}</th><td>${n} szt.</td></tr>`).join('')}</table>
-      </section>`;
-    }).join('')}`;
 };
 
 // ---------- baza ćwiczeń ----------

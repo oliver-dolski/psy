@@ -18,7 +18,6 @@ w telefonach i w KV, nie w repo.
 - **Plan**: plan tygodnia (ćwiczenie na dzień dla każdego psa według etapu), zasada "najpierw
   osobno, potem razem", ćwiczenia domowe na dni bez spaceru, zapis sesji ("Zrobione").
 - **Mapa**: na co szczekają, z jakiej odległości i gdzie (7, 30, 90 dni).
-- **Smaczki**: ile smaczków dostał każdy pies dziś i w ostatnich 7 dniach.
 - **Ćwiczenia**: baza 13 ćwiczeń po 4 poziomy, kroki, kryteria, błędy, źródła (`cwiczenia.js`,
   wersja do czytania `CWICZENIA.md`).
 - **Ustawienia**: imię lub inicjał osoby wpisującej na tym telefonie (raz),

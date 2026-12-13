@@ -120,9 +120,13 @@ test('iPhone standalone: dwa telefony, wpis, synchronizacja i wszystkie ekrany',
   await telB.s.click('[data-widok="dziennik"]');
   assert.match(await telB.s.textContent('#dziennik'), /park/);
   assert.match(await telB.s.textContent('#dziennik'), / · A/);
-  await telB.s.click('[data-widok="smaczki"]');
-  assert.match(await telB.s.textContent('[data-pies="bailey"] .kafle'), /6smaczków dziś/);
-  assert.doesNotMatch(await telB.s.textContent('#ekran'), /kcal|kg/);
+  await telB.s.click('[data-widok="podsumowanie"]');
+  assert.match(await telB.s.textContent('[data-pies="bailey"]'), /Smaczki dziś: 6\./);
+  assert.equal(await telB.s.$('[data-widok="smaczki"]'), null, 'bez osobnego ekranu smaczków');
+  for (const w of ['dziennik', 'podsumowanie', 'plan', 'mapa', 'baza']) {
+    await telB.s.click(`[data-widok="${w}"]`);
+    assert.doesNotMatch(await telB.s.textContent('#ekran'), /kcal|\bkg\b|\bwag[aię]\b/i, w);
+  }
 
   // B zapisuje ćwiczenie domowe z planu, A je dostaje
   await telB.s.click('[data-widok="plan"]');
